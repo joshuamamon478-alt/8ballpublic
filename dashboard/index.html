@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Ball Pool Dashboard</title>
+    
+    <!-- Main Dashboard background and layout -->
+    <link rel="stylesheet" href="index.css">
+    
+    <!-- Google Fonts: Bruno Ace -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap" rel="stylesheet">
+    
+    <!-- Navigation styles -->
+    <link rel="stylesheet" href="navigation/navigation.css">
+    
+    <!-- Product component styles -->
+    <link rel="stylesheet" href="product/product.css">
+
+    <!-- Client-Side Security Obfuscation -->
+    <script>
+        // 1. Disable Right Click
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // 2. Disable Keyboard Ripping Shortcuts
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) { return false; } // Block F12
+            if(e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) { return false; } // Block Ctrl+Shift+I/J/C
+            if(e.ctrlKey && e.keyCode == 85) { return false; } // Block Ctrl+U
+        };
+
+        // 3. DevTools Debugger Trap (Crashes DevTools and redirects if opened)
+        setInterval(function() {
+            var before = new Date().getTime();
+            debugger; // Execution pauses here if DevTools are active
+            if (new Date().getTime() - before > 100) {
+                document.body.innerHTML = '<h1 style="color:red; text-align:center; padding-top:20vh;">Security Alert: Unauthorized Inspection Blocked.</h1>';
+                setTimeout(() => { window.location.replace("/"); }, 2000);
+            }
+        }, 500);
+    </script>
+</head>
+<body>
+    
+    <!-- Platform Selection Overlay -->
+    <div id="platform-overlay" class="platform-overlay">
+        <div class="platform-modal">
+            <h2 class="platform-title">Select Platform</h2>
+            <p class="platform-subtitle">Customize your experience</p>
+            <div class="platform-grid">
+                <div class="platform-card" id="select-desktop">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#00f3ff" class="bi bi-display" viewBox="0 0 16 16">
+                        <path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4c0 .667.083 1.167.25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75c.167-.333.25-.833.25-1.5H2s-2 0-2-2V4zm1.398-.855a.758.758 0 0 0-.254.302A1.46 1.46 0 0 0 1 4.01V10c0 .325.078.502.145.602.07.105.17.188.302.254a1.464 1.464 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.758.758 0 0 0 .254-.302 1.464 1.464 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.757.757 0 0 0-.302-.254A1.46 1.46 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145z"/>
+                    </svg>
+                    <h4>Desktop</h4>
+                </div>
+                <div class="platform-card" id="select-mobile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#00f3ff" class="bi bi-phone" viewBox="0 0 16 16">
+                        <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                    </svg>
+                    <h4>Mobile</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The isolated navigation component will be injected here automatically -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Main Dashboard Content Goes Here -->
+    <header class="dashboard-container">
+        <section class="hero-section">
+            <h1 class="hero-title">Explore Categories</h1>
+            <p class="hero-subtitle">Dominate every match in 8 Ball Pool</p>
+        </section>
+    </header>
+
+    <!-- The isolated products component will be injected here automatically -->
+    <div id="products-placeholder"></div>
+
+    <script>
+        // Platform Selection Logic
+        document.getElementById('select-desktop').addEventListener('click', () => {
+            document.getElementById('platform-overlay').style.display = 'none';
+        });
+        document.getElementById('select-mobile').addEventListener('click', () => {
+            document.getElementById('platform-overlay').style.display = 'none';
+        });
+
+        // Dynamically fetch and embed the navigation component 
+        fetch('navigation/nav_layout.html')
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const nav = doc.querySelector('nav');
+                
+                // Correct the logo path since we are one folder higher now
+                const logoImg = nav.querySelector('.nav-img-logo');
+                if (logoImg) {
+                    logoImg.src = 'navigation/logo.png';
+                }
+                
+                document.getElementById('nav-placeholder').appendChild(nav);
+            });
+
+        // Dynamically fetch and embed the isolated products component
+        fetch('product/product.html')
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const products = doc.querySelector('.products-section');
+                
+                // Correct image paths for the products
+                const images = products.querySelectorAll('.product-image');
+                images.forEach(img => {
+                    const src = img.getAttribute('src');
+                    if (src && !src.startsWith('http') && !src.startsWith('product/')) {
+                        img.src = 'product/' + src;
+                    }
+                });
+                
+                document.getElementById('products-placeholder').appendChild(products);
+
+                // Add category switching logic
+                const categoryLinks = document.querySelectorAll('.category-link');
+                const grid8ball = document.getElementById('grid-8ball');
+                const gridComingSoon = document.getElementById('grid-coming-soon');
+
+                if(categoryLinks.length > 0 && grid8ball && gridComingSoon) {
+                    categoryLinks.forEach(link => {
+                        link.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            
+                            categoryLinks.forEach(l => l.classList.remove('active'));
+                            link.classList.add('active');
+
+                            if (link.getAttribute('href') === '#8ball') {
+                                grid8ball.style.display = 'flex';
+                                gridComingSoon.style.display = 'none';
+                            } else {
+                                grid8ball.style.display = 'none';
+                                gridComingSoon.style.display = 'flex';
+                            }
+                        });
+                    });
+                }
+
+                // Checkout Logic Inject
+                const productCard = document.querySelector('.product-card');
+                const checkoutModal = document.getElementById('checkout-modal');
+                
+                if (checkoutModal) {
+                    document.body.appendChild(checkoutModal);
+                }
+
+                const closeBtn = document.getElementById('close-checkout');
+                const pSlider = document.getElementById('package-slider');
+                const pDays = document.getElementById('slider-days');
+                const pPrice = document.getElementById('slider-price');
+
+                if (productCard && checkoutModal) {
+                    productCard.addEventListener('click', () => {
+                        checkoutModal.style.display = 'flex';
+                    });
+                    closeBtn.addEventListener('click', () => {
+                        checkoutModal.style.display = 'none';
+                    });
+                    
+                    const packages = [
+                        { days: "3 Days", price: "4$" },
+                        { days: "6 Days", price: "8$" },
+                        { days: "10 Days", price: "10$" },
+                        { days: "30 Days", price: "20$" },
+                        { days: "60 Days", price: "40$" },
+                        { days: "90 Days", price: "50$" }
+                    ];
+
+                    pSlider.addEventListener('input', (e) => {
+                        const val = packages[e.target.value];
+                        pDays.textContent = val.days;
+                        pPrice.textContent = val.price;
+                    });
+                }
+            });
+    </script>
+</body>
+</html>

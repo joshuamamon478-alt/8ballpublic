@@ -1,0 +1,120 @@
+/* Modern Glassmorphism Navigation */
+.modern-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    
+    /* True Glassmorphism properties */
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* subtle white border all around */
+    
+    /* Making it a floating island/pill really sells the glass effect */
+    margin: 25px auto;
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 50px;
+    
+    position: sticky;
+    top: 25px;
+    z-index: 1000;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Brand container for image and text */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between logo image and text */
+    text-decoration: none;
+}
+
+/* Stunning glowing circle for the uploaded image */
+.nav-img-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00f3ff; /* Cyan border */
+    /* Mix of cyan and purple glow to match the avatar's background */
+    box-shadow: 0 0 10px #00f3ff, 0 0 20px rgba(162, 0, 255, 0.4);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.nav-brand:hover .nav-img-logo {
+    transform: scale(1.15) rotate(8deg);
+    box-shadow: 0 0 15px #00f3ff, 0 0 30px rgba(162, 0, 255, 0.7);
+}
+
+.nav-logo {
+    font-family: 'Bruno Ace', cursive;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    transition: text-shadow 0.3s ease, color 0.3s ease;
+}
+
+.nav-logo-highlight {
+    color: #00f3ff;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-brand:hover .nav-logo {
+    color: #00f3ff;
+    text-shadow: 0 0 15px rgba(0, 243, 255, 0.8);
+}
+
+.nav-brand:hover .nav-logo-highlight {
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    display: inline-block; /* Required for transform to work properly */
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Bruno Ace', cursive;
+    font-size: 15px;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Spring-like animation */
+    position: relative;
+    padding-bottom: 8px;
+}
+
+/* Neon hover effect with underline */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00f3ff; /* Cyberpunk cyan accent */
+    transition: width 0.3s ease-in-out;
+    box-shadow: 0 0 12px #00f3ff;
+}
+
+.nav-links li a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 243, 255, 1);
+    transform: translateY(-4px) scale(1.1); /* Bounce up and shrink slightly */
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}

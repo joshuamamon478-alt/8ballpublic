@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /
+
+User-agent: Googlebot
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WaybackMachine
+Disallow: /
+
+User-agent: Archive.today
+Disallow: /

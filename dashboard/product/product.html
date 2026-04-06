@@ -1,0 +1,55 @@
+<!-- This is the isolated product card layout! -->
+<main class="products-section">
+    <!-- Category Sub-Navigation -->
+    <div class="product-category-nav">
+        <a href="#8ball" class="category-link active">8ball</a>
+        <a href="#carrom" class="category-link">Carrom</a>
+        <a href="#soccer-star" class="category-link">Soccer Star</a>
+        <a href="#wizard-ios" class="category-link">Wizard ios</a>
+        <a href="#psh4x" class="category-link">PSH4X</a>
+    </div>
+    <div class="products-panel">
+        <div id="grid-8ball" class="products-grid">
+        <!-- Product Card 1 -->
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="product-snake.png" alt="Snake Engine Product" class="product-image">
+            </div>
+            <h3 class="product-name">8 Ball Pool</h3>
+            <p class="product-status" style="color: rgba(255, 255, 255, 0.7); margin-top: 6px; font-size: 13px;">6 Available Products</p>
+        </div>
+
+
+        </div>
+
+        <div id="grid-coming-soon" class="coming-soon-container" style="display: none;">
+            <h2 class="coming-soon-title">COMING SOON</h2>
+            <p class="coming-soon-subtitle">This category is currently under development.</p>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="checkout-overlay" style="display: none;">
+        <div class="checkout-box">
+            <span class="checkout-close" id="close-checkout">&times;</span>
+            <div class="checkout-header">
+                <img src="product-snake.png" alt="Snake Engine" class="checkout-img">
+                <h2 class="checkout-title">8 Ball Pool</h2>
+            </div>
+            
+            <div class="slider-section">
+                <p id="slider-days" class="slider-days">3 Days</p>
+                <p id="slider-price" class="slider-price">4$</p>
+                <input type="range" id="package-slider" min="0" max="5" value="0" class="neon-slider">
+                <div class="slider-ticks">
+                    <span>3d</span><span>6d</span><span>10d</span><span>30d</span><span>60d</span><span>90d</span>
+                </div>
+            </div>
+
+            <div class="checkout-inputs">
+                <input type="text" class="checkout-input" placeholder="Enter Snake ID">
+                <button class="checkout-order-btn">ORDER</button>
+            </div>
+        </div>
+    </div>
+</main>

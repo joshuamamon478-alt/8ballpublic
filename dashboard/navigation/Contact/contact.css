@@ -1,0 +1,115 @@
+.contact-container {
+    animation: fadeIn 1s ease-out;
+}
+
+.contact-container .hero-subtitle {
+    font-family: 'Bruno Ace', cursive;
+}
+
+/* Glassmorphism Containers */
+.contact-box {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.contact-box:hover {
+    border-color: rgba(0, 243, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 243, 255, 0.1);
+}
+
+.contact-box-title {
+    font-family: 'Bruno Ace', cursive;
+    color: #00f3ff;
+    font-size: 20px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.contact-box-desc {
+    font-family: sans-serif;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+}
+
+/* Custom Checkouts/Inputs */
+.custom-input {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-input:focus {
+    border-color: #00f3ff !important;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) !important;
+}
+
+.custom-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-btn {
+    background: linear-gradient(45deg, #00f3ff, #0077ff);
+    color: #000000;
+    font-family: 'Bruno Ace', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.contact-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 20px rgba(0, 243, 255, 0.4);
+}
+
+/* Social Buttons */
+.social-btn {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 15px;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.social-btn:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateX(10px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    border: 1px solid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-text h4 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0;
+    font-family: 'Bruno Ace', cursive;
+    margin-bottom: 2px;
+}
+
+.social-text p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    margin: 0;
+    font-family: sans-serif;
+}
